@@ -18,7 +18,16 @@ async def start_search(message: Message, state: FSMContext) -> None:
     await state.set_state(CustomerSearch.category)
     await message.answer(
         "Qaysi sohadagi mutaxassisni qidiryapsiz?",
-        reply_markup=items_keyboard(CATEGORY_NAMES, add_back=False),
+        reply_markup=items_keyboard(CATEGORY_NAMES, add_back=True),
+    )
+
+
+@router.message(F.text == "📊 Dashboard")
+async def go_dashboard(message: Message, state: FSMContext) -> None:
+    await state.clear()
+    await message.answer(
+        "Dashboard menyusi mutaxassislar uchun.",
+        reply_markup=main_menu_keyboard(),
     )
 
 
@@ -27,6 +36,7 @@ async def search_category(message: Message, state: FSMContext) -> None:
     if message.text not in CATEGORIES:
         await message.answer("❗ Iltimos, ro'yxatdan soha tanlang.")
         return
+
 
     await state.update_data(category=message.text)
     professions = CATEGORIES[message.text]
