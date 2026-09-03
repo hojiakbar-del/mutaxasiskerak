@@ -1,26 +1,23 @@
-from aiogram.types import (
-    ReplyKeyboardMarkup,
-    KeyboardButton,
-    ReplyKeyboardRemove,
-)
 from typing import List
+
+from aiogram.types import KeyboardButton, ReplyKeyboardMarkup, ReplyKeyboardRemove
 
 REMOVE_KEYBOARD = ReplyKeyboardRemove()
 
 
 def main_menu_keyboard() -> ReplyKeyboardMarkup:
-    """Start screen: choose role."""
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text="🔍 Mutaxassis qidiryapman")],
             [KeyboardButton(text="🛠 Men xizmat ko'rsataman")],
+            [KeyboardButton(text="📁 Portfolio")],
+            [KeyboardButton(text="📊 Dashboard")],
         ],
         resize_keyboard=True,
     )
 
 
 def items_keyboard(items: List[str], add_back: bool = True) -> ReplyKeyboardMarkup:
-    """Generic keyboard from a list of strings, two per row."""
     rows = []
     for i in range(0, len(items), 2):
         row = [KeyboardButton(text=items[i])]
@@ -33,7 +30,6 @@ def items_keyboard(items: List[str], add_back: bool = True) -> ReplyKeyboardMark
 
 
 def contact_keyboard() -> ReplyKeyboardMarkup:
-    """Ask user to share their contact."""
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text="📱 Raqamni ulashish", request_contact=True)],

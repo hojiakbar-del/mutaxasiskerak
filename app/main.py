@@ -11,7 +11,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 
 from app.config.settings import BOT_TOKEN
 from app.database.db import init_db
-from app.handlers import start, specialist, customer
+from app.handlers import start, specialist, customer, rating, dashboard
 
 logging.basicConfig(
     level=logging.INFO,
@@ -26,17 +26,19 @@ async def main() -> None:
     await init_db()
 
     bot = Bot(
-        token=BOT_TOKEN,
+        token=BOT_TOKEN,    
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
     dp = Dispatcher(storage=MemoryStorage())
 
     # Register routers in order — more specific before general
     dp.include_router(start.router)
+    dp.include_router(rating.router)
+    dp.include_router(dashboard.router)
     dp.include_router(specialist.router)
     dp.include_router(customer.router)
 
-    logger.info("Bot is starting...")
+    logger.info("Text link establishing...")
     await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
 
 

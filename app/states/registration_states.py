@@ -15,3 +15,8 @@ class CustomerSearch(StatesGroup):
     profession = State()
     region = State()
     district = State()
+
+
+class PortfolioUpload(StatesGroup):
+    waiting_file = State()
+    waiting_caption = State()
